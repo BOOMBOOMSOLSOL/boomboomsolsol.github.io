@@ -1,0 +1,6 @@
+---
+permalink: /apps/vocabulary/notices.json
+layout: null
+---
+{% assign latest = site.data.vocabulary_notices | sort: "id" | last -%}
+{"latest":{{ latest.id | jsonify }}}
