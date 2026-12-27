@@ -4,3 +4,7 @@ _site/
 .sass-cache/
 node_modules/
 .claude/
+
+# Local site previews and backups
+/_preview/
+/_backup/

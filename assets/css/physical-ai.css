@@ -1,0 +1,89 @@
+.pai { word-break:keep-all; overflow-wrap:anywhere; }
+.pai-hero { overflow:hidden; text-align:center; color:white; background:#050508; border-radius:34px; padding-top:clamp(44px,6vw,76px); }
+.pai-hero p { margin-inline:6%; font-size:clamp(16px,1.6vw,21px); color:#dedee5; line-height:1.65; }
+.pai-hero p:first-child { font-size:16px; font-weight:650; letter-spacing:.03em; color:#b9ddd2; }
+.pai-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:28px 8px 0; }
+.pai-actions a { padding:13px 22px; border:1px solid #ffffff80; border-radius:40px; font-size:15px; font-weight:650; }
+.pai-actions a:first-child,.pai-actions a:hover { background:white; color:#17181b; }
+.pai-hero img { display:block; width:100%; height:auto; margin-top:32px; mask-image:linear-gradient(transparent,#000 4%); }
+.pai-block { margin-inline:4%; padding-block:clamp(52px,7vw,92px); }
+.pai-pair,.pai-real,.pai-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; }
+.pai-pair,.pai-gallery { margin-top:32px; }
+.pai-pair article { --pad:clamp(24px,3vw,40px); border-radius:26px; overflow:hidden; padding:0 var(--pad) var(--pad); background:#e9eee7; }
+.pai-pair article+article { background:#e9edf4; }
+.pai-pair p,.pai-real h2+p { line-height:1.75; color:#414449; }
+.pai-pair img { display:block; width:calc(100% + 2 * var(--pad)); max-width:none; height:auto; margin:0 calc(-1 * var(--pad)) var(--pad); }
+.pai-pair img+p { font-size:14px; font-weight:650; letter-spacing:0; }
+.pai-pair h3 { font-size:clamp(23px,2.4vw,32px); margin:20px 0 16px; }
+.pai-pair strong { display:block; border-top:1px solid #0002; margin:24px 0 6px; padding-top:20px; }
+.pai-real { align-items:center; gap:4%; padding-right:4%; }
+.pai-real h2 { font-size:clamp(26px,3vw,40px); margin-bottom:16px; }
+.pai-real img { width:100%; border-radius:20px; }
+.pai-gallery { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.pai-note { margin:18px 4% 0; color:var(--muted); font-size:13px; line-height:1.6; }
+.pai-gallery li { border-top:1px solid var(--border); padding:18px 0; color:var(--muted); line-height:1.6; }
+.pai-gallery strong { display:block; margin-bottom:6px; color:#222; font-size:18px; }
+.pai>.edu-skip { margin-top:16px; }
+@media(max-width:760px) {
+  .pai-hero { border-radius:24px; }
+  .pai-hero img { aspect-ratio:1.55; object-fit:cover; }
+  .pai-actions a { font-size:14px; padding:12px 10px; }
+  .pai-block { margin-inline:2%; }
+  .pai-pair,.pai-real,.pai-gallery { grid-template-columns:1fr; gap:18px; }
+  .pai-real { padding:0 2%; }
+}
+
+/* Physical AI field course */
+.field-course .pai-hero { display:grid; grid-template-columns:1.1fr 1fr; align-items:center; padding:0; background:#101319; }
+.field-course .pai-hero>div { padding:48px 0 48px 6%; position:relative; z-index:1; }
+.field-course .pai-hero picture { display:block; }
+.field-course .pai-hero img { margin:0; mask-image:linear-gradient(90deg,transparent,#000 32%); }
+.field-course .pai-hero h1 { font-size:clamp(40px,5.3vw,68px); }
+.field-course .pai-actions { margin-inline:2%; }
+.field-mail { display:inline-block; margin-top:21px; color:#a8e4dc; font-size:15px; }
+.field-records li { display:flex; flex-direction:column; }
+.field-records .pai-gallery li { border:0; padding:0; }
+.field-records img { width:100%; aspect-ratio:1.45; object-fit:cover; border-radius:19px; height:auto; }
+.field-records small { margin:21px 0 10px; font-size:13px; }
+.field-records .pai-gallery strong { font-size:clamp(20px,1.85vw,25px); line-height:1.36; letter-spacing:-.045em; }
+.field-records li p { font-size:16px; line-height:1.7; }
+.pai.field-course .method-pair { padding-top:clamp(58px,7vw,96px); }
+.arm-lab,.field-log { --mint:#85efda; background:radial-gradient(ellipse at 24% 50%,#142f45,#0b101a 72%); color:#fff; padding:clamp(24px,5vw,66px); border-radius:30px; line-height:1.65; }
+.arm-lab h2 { margin-block:14px; }
+.arm-lab>p,.arm-lab details p,.arm-panel p,.field-log p { color:#c4d1e2; max-width:43em; }
+.arm-lab .eyebrow,.field-log>p:first-child { color:var(--mint); font-size:14px; }
+.arm-stage { display:grid; grid-template-columns:1.25fr 1fr; gap:7%; align-items:center; margin:42px 0; }
+.arm-stage svg { width:100%; height:auto; display:block; }
+.arm-panel { font-size:15px; min-width:0; }
+.arm-panel label,.field-log label { display:block; margin-top:18px; }
+.arm-panel input { display:block; width:100%; height:34px; accent-color:var(--mint); cursor:pointer; }
+.arm-panel output { float:right; font-variant-numeric:tabular-nums; }
+.arm-readout { display:flex; flex-wrap:wrap; gap:4px 22px; font-size:clamp(18px,2vw,26px); color:var(--mint); font-variant-numeric:tabular-nums; }
+.arm-panel button,.field-log select { background:#ecf3ff; color:#111823; padding:12px 16px; border-radius:26px; margin:15px 4px 10px 0; border:0; font-weight:650; cursor:pointer; }
+.arm-panel button+button { background:#263548; color:white; }
+.arm-panel p:last-child,.arm-lab small { color:#adbccc; font-size:14px; display:block; margin-top:12px; }
+.arm-lab details { border-top:1px solid #ffffff35; padding:18px 0; }
+.arm-lab summary { cursor:pointer; font-weight:650; margin-bottom:10px; }
+.arm-lab pre { background:#080c14; padding:16px; border-radius:12px; font-size:clamp(12px,1.4vw,16px); overflow:auto; margin:18px 0; letter-spacing:0; }
+.field-log { margin-top:22px; }
+.field-log h3 { font-size:clamp(28px,3vw,42px); margin-top:12px; }
+.field-log select { display:block; max-width:100%; font-size:16px; border-radius:12px; }
+.field-log dl { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0; }
+.field-log dl div { border-top:1px solid #ffffff40; padding-top:14px; }
+.field-log dd { font-size:clamp(30px,4vw,54px); margin:0; color:var(--mint); font-weight:650; }
+.field-log [role=status] { color:white; font-size:18px; }
+.field-course .field-log details { background:#ffffff0c; margin-top:20px; }
+.field-log code { overflow-wrap:anywhere; }
+.field-course .pai-real img { height:auto; }
+@media(max-width:760px){
+  .field-course .pai-hero,.arm-stage,.field-log dl { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .field-course .pai-hero>div { padding:36px 0 6px; }
+  .field-course .pai-hero img { mask-image:linear-gradient(transparent,#000 23%); aspect-ratio:760/550; }
+  .field-course .pai-actions { gap:7px; }
+  .field-records .pai-gallery { gap:36px; }
+  .arm-lab,.field-log { padding:28px 18px; border-radius:22px; }
+  .arm-stage { margin:24px 0; }
+  .field-log dl div { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; }
+  .field-log dd { font-size:24px; flex:none; }
+  .arm-panel button { padding:11px 13px; }
+}

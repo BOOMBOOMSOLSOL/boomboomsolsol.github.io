@@ -1,0 +1,27 @@
+---
+layout: edtech-product
+product: custom
+title: 맞춤형 학습 시스템 제작 | 중구 AI 활용 교실
+description: 학교와 교육기관의 수업 계획을 온라인 학습 시스템으로 구현합니다. 대구광역시 중구 진로진학지원센터의 4주 AI 활용 교실 사례를 확인하세요.
+permalink: /education/edtech/custom/
+extra_css: '<link rel="stylesheet" href="/assets/css/education.css"><link rel="stylesheet" href="/assets/css/edtech.css">'
+og_image: /assets/images/edtech/custom.webp
+detail_alt: 지형의 높낮이와 탐사 로버를 살펴볼 수 있는 화성 기지 모형
+hero_alt: 해안과 화성, 탐사 로버를 담은 세 개의 학습 화면
+tagline: 우리 기관의 교안을 수업 플랫폼으로.
+demo: 4주 수업 체험
+label: 설계와 운영
+contact: 교안 보유 여부, 수강 인원, 필요한 기능과 첫 수업 일정을 알려주세요.
+---
+{% include edtech-lesson.html %}
+<details class="lesson-extra"><summary>실제 수업의 주차별 입장 화면 자료</summary>
+<div class="et-weeks">
+  {% for week in site.data.edtech_weeks %}
+  <figure>
+    <img src="https://thinklab-culture-center.vercel.app{{ week.path }}" referrerpolicy="no-referrer" alt="{{ week.alt }}" loading="lazy">
+    <figcaption><strong>{{ week.title }}</strong><a href="{{ week.source }}" target="_blank" rel="noopener noreferrer">{{ week.credit }} ↗</a></figcaption>
+  </figure>
+  {% endfor %}
+</div>
+<p class="et-caption">AI 활용 교실의 수강생 입장 화면에 사용한 주차별 자료입니다. 이미지 아래 출처를 누르면 원본 설명을 볼 수 있습니다.</p>
+</details>

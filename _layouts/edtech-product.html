@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{% assign project = site.data.edtech_cases | where: "slug", page.product | first %}
+<article class="edu et et-product" data-product="{{ project.id }}">
+  {% include edtech-nav.html %}
+  <section class="et-banner">
+    <p>{{ project.category }}</p>
+    <h1>{{ project.name }}</h1>
+    <p>{{ page.tagline }}</p>
+    <div class="et-links">
+      <a href="#show-{{ project.slug }}">{{ page.demo }} ↓</a>
+      <a href="mailto:{{ site.company.email }}">{{ project.inquiry }} ↗</a>
+    </div>
+    <figure>
+      <picture>
+        <source media="(max-width: 640px)" srcset="/assets/images/edtech/{{ page.product }}-small.webp">
+        <img src="{{ page.og_image }}" alt="{{ page.hero_alt }}" fetchpriority="high"
+           {% if page.product == 'thinklab' %}width="1923" height="818"{% else %}width="1921" height="819"{% endif %}>
+      </picture>
+      <figcaption>AI로 제작한 콘셉트 이미지</figcaption>
+    </figure>
+  </section>
+  <p class="et-lead">{{ project.intro }}</p>
+  <section class="et-show" id="show-{{ project.slug }}">
+    {{ content }}
+  </section>
+  <section class="et-case">
+    <div class="et-story">
+      <p class="eyebrow">{{ page.label }}</p>
+      <h2>{{ project.heading }}</h2>
+      <p>{{ project.story }}</p>
+      <p>{{ project.context }}</p>
+      {% if project.reference %}
+      <aside class="et-reference">
+        <h4>{{ project.reference }}</h4>
+        <p>{{ project.reference_body }}</p>
+        <details>
+          <summary>1주차 수업 예시 보기</summary>
+          <p><strong>{{ project.activity }}</strong></p>
+          <ol>{% for part in project.activity_steps %}<li><strong>{{ part.label }}</strong> · {{ part.body }}</li>{% endfor %}</ol>
+        </details>
+      </aside>
+      {% endif %}
+      <div class="et-links">
+        {% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.link }} ↗</a>
+        {% else %}<a href="/me/#me-talks-title">강의·강연 이력 보기 ↗</a>{% endif %}
+      </div>
+    </div>
+    <div class="et-example">
+      <figure class="et-detail-photo">
+        <img loading="lazy" decoding="async" src="/assets/images/edtech/{{ page.product }}-detail.webp" width="960" height="640" alt="{{ page.detail_alt }}">
+        <figcaption>AI 콘셉트 이미지</figcaption>
+      </figure>
+      <p>{{ project.example }}　/　{{ project.sample }}</p>
+      <fieldset>
+        <legend class="sr-only">{{ project.name }} 단계 선택</legend>
+        {% for step in project.steps %}
+        <input type="radio" id="flow-{{ project.id }}-{{ forloop.index }}" name="flow-{{ project.id }}" value="{{ forloop.index }}" {% if forloop.first %}checked{% endif %}>
+        <label for="flow-{{ project.id }}-{{ forloop.index }}">{{ step.label }}</label>
+        <div class="et-step" role="region" aria-label="{{ step.label }}">
+          <span aria-hidden="true">0{{ forloop.index }} / 03</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.body }}</p>
+        </div>
+        {% endfor %}
+      </fieldset>
+    </div>
+  </section>
+  <section class="edu-contact">
+    <h2>{{ project.inquiry }}</h2>
+    <p>{{ page.contact }}</p>
+    <a class="button button-primary" href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>
+  </section>
+  <nav class="et-more" aria-label="다른 EdTech 서비스">
+    {% for other in site.data.edtech_cases %}{% unless other.slug == page.product %}
+    <a class="edu-skip" href="/education/edtech/{{ other.slug }}/">{{ other.name }} ↗</a>
+    {% endunless %}{% endfor %}
+  </nav>
+</article>

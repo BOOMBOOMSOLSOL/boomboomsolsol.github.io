@@ -1,0 +1,138 @@
+---
+layout: default
+title: AI 활용 교육 | 학부모를 위한 수행평가와 발표 지도
+description: 대구 학부모 강연 사례를 바탕으로 자녀가 AI로 탐구 주제를 좁히고 원문을 확인한 뒤 자기 말로 발표하도록 돕는 질문을 연습합니다.
+permalink: /education/ai/
+extra_css: '<link rel="stylesheet" href="/assets/css/education.css"><link rel="stylesheet" href="/assets/css/physical-ai.css"><link rel="stylesheet" href="/assets/css/course-lab.css">'
+og_image: /assets/images/education/ai-classroom.webp
+---
+
+<article class="edu pai ai-class">
+  <section class="pai-hero">
+    <p lang="en">Applied AI</p>
+    <h1>AI 활용 교육</h1>
+    <p>수행평가부터 발표까지, AI 활용의 기술.<br>과학 관찰부터 사회 조사까지, 아이와 함께 AI의 답을 검토합니다.</p>
+    <div class="pai-actions">
+      <a href="#family-lab">학부모 수업 체험 ↓</a>
+      <a href="#ai-courses">교육 과정 보기 ↓</a>
+      <a href="mailto:{{ site.company.email }}">교육 문의하기 ↗</a>
+    </div>
+    <picture><source media="(max-width:760px)" srcset="/assets/images/education/ai-classroom-mobile.webp"><img src="{{ page.og_image }}" width="1920" height="818" fetchpriority="high" alt="교실에서 학생들이 노트북의 AI 분석 그래프와 노트에 적은 조사 내용을 대조하는 모습"></picture>
+  </section>
+  <section class="pai-block book-intro">
+    <p class="eyebrow">서재형 지음 · 『수행평가부터 발표까지, AI 활용의 기술』</p>
+    <h2>AI에 무엇을 물어볼까?<br>과목마다 달라지는 질문.</h2>
+    <p>대구 학부모 강연에서 다룬 AI 활용법을 전자책 속 다섯 과제로 연습합니다. 학생이 직접 세운 가설을 AI와 검토하고, 자료를 다시 읽어 자신의 말로 설명합니다.</p>
+    <a class="edu-skip" href="/education/edtech/connected/">강연 참여 방식 살펴보기 ↗</a>
+  </section>
+  <section class="course-lab" id="family-lab" data-family>
+    <p class="eyebrow">고등학교 공통수학1　/　201–219쪽</p>
+    <h2>축제 사진관, 얼마를 받아야 더 많이 기부할까?</h2>
+    <div class="lab-grid">
+      <div>
+        <h3>사진 동아리의 가격 실험</h3>
+        <table>
+          <caption>하루 최대 40팀 촬영 · 팀당 재료비 1,000원</caption>
+          <thead><tr><th>팀당 가격</th><th>신청</th><th>총수입</th></tr></thead>
+          <tbody><tr><th>4,000원</th><td>42팀</td><td>160,000원</td></tr><tr><th>4,500원</th><td>38팀</td><td>171,000원</td></tr><tr><th>5,000원</th><td>34팀</td><td>170,000원</td></tr></tbody>
+        </table>
+        <h3>아이의 첫 답</h3>
+        <blockquote>“4,500원일 때 총수입이 가장 크니까 기부금도 가장 많을 거예요.”</blockquote>
+        <p>촬영한 팀만 돈을 냅니다. 재료비를 뺀 금액을 모두 기부한다면 아이의 예상이 맞을까요?</p>
+      </div>
+      <div>
+        <fieldset>
+          <legend>부모라면 무엇부터 물어볼까요?</legend>
+          <label><input type="radio" name="family" value="number">42팀이 신청했는데 왜 40팀만 계산했니?</label>
+          <label><input type="radio" name="family" value="scope">4,500원과 5,000원일 때 재료비는 얼마나 다를까?</label>
+          <label><input type="radio" name="family" value="style">5,000원에서 한 팀이 취소해도 결과가 같을까?</label>
+        </fieldset>
+        <div class="lab-result" role="status"></div>
+        <details><summary>AI와 비교표 설계하기</summary>
+          <p>“하루에 40팀까지 찍고 팀당 재료비는 1,000원이야. 신청 팀 수와 실제 촬영 팀 수를 구분해서 기부금을 비교하려고 해. 표에 필요한 열과 계산 순서만 제안해 줘.”</p>
+        </details>
+      </div>
+    </div>
+    <div class="price-test">
+      <div>
+        <label for="cancel">5,000원일 때 취소한 팀　<output for="cancel">0팀</output></label>
+        <input id="cancel" type="range" min="0" max="4" value="0">
+        <p>슬라이더를 움직여 기부금이 가장 많은 가격을 찾아보세요. 다른 가격의 신청 팀 수는 그대로입니다.</p>
+      </div>
+      <div data-donation aria-live="polite"></div>
+    </div>
+    <details><summary>학생의 발표 원고 읽기</summary>
+      <p>“5,000원을 받으면 4,500원일 때보다 총수입은 1,000원 줄지만 네 팀을 덜 찍어 재료비가 4,000원 줄어요. 그래서 3,000원을 더 기부할 수 있습니다. 다만 한 팀만 취소해도 132,000원이 남아 4,500원일 때보다 1,000원 적습니다.”</p>
+    </details>
+  </section>
+  <section class="pai-block book-pair">
+    <p class="eyebrow">교과별 프로젝트</p>
+    <h2>학생의 첫 생각을 바꾸는 네 가지 질문.</h2>
+    <div class="pai-pair">
+      <article>
+        <img src="/assets/images/education/ai-transit.webp" width="1050" height="700" loading="lazy" alt="학생이 태블릿 지도에서 통학 노선을 비교하는 모습">
+        <p>중학교 사회　/　145–160쪽</p>
+        <h3>학생이 줄면 통학버스도<br>줄여도 될까?</h3>
+        <p>두 마을의 중학생이 200명에서 150명으로 줄고 버스 운행은 4회에서 2회가 됐습니다. 통학에 30분 넘게 걸리는 학생은 오히려 40명에서 45명으로 늘었습니다.</p>
+        <label>비교할 지표<select data-task="commute"><option>통학 30분 초과 인원</option><option>전체 학생 중 비율</option><option>운행 감소의 영향</option></select></label>
+        <div class="lab-result" role="status"></div>
+        <details><summary>AI에게 반론 부탁하기</summary><p>“첫차를 놓친 학생의 입장에서 버스를 줄이자는 내 제안에 반론을 제기해 줘. 실제 시간표가 있어야 답할 수 있는 질문을 하나만 해 줘.”</p></details>
+      </article>
+      <article>
+        <img src="/assets/images/education/ai-microscope.webp" width="1050" height="700" loading="lazy" alt="과학실에서 현미경과 노트북으로 세포를 관찰하는 학생">
+        <p>중학교 과학　/　132–144쪽</p>
+        <h3>세포가 나뉠 때,<br>X 두 개는 어디로 갈까?</h3>
+        <p>체세포 분열 중기에 빨간 X와 파란 X가 하나씩 있습니다. 한 학생이 후기 그림에 빨간 X는 왼쪽, 파란 X는 오른쪽에 그렸습니다. 어떤 부분을 고쳐야 할까요?</p>
+        <label>그림에서 따라갈 대상<select data-task="cell"><option>빨간 X 한 개</option><option>왼쪽으로 이동한 염색체</option><option>후기 세포 전체</option></select></label>
+        <div class="lab-result" role="status"></div>
+        <details><summary>AI와 그림 점검하기</summary><p>“내가 그린 후기 그림을 말로 설명할게. X 하나를 이루는 자매 염색분체가 각각 어디로 가는지 내가 색연필로 표시할 수 있게 질문해 줘.”</p></details>
+      </article>
+      <article>
+        <img src="/assets/images/education/ai-library.webp" width="1050" height="700" loading="lazy" alt="학생이 학교 도서관 입구에서 입장 횟수를 조사하는 모습">
+        <p>관찰 연구　/　8–9쪽</p>
+        <h3>오후에 도서관을 찾은 학생이<br>15명 더 많았을까?</h3>
+        <p>오전과 오후에 한 시간씩 입구를 지켜봤습니다. 들어올 때마다 한 번씩 세니 오전 30회, 오후 45회였습니다. 같은 학생이 다시 들어오면 결과가 어떻게 달라질까요?</p>
+        <label>검토할 보고서 문장<select data-task="visits"><option>오후 이용자 15명 증가</option><option>오후 입장 15회 증가</option><option>오후 체류 시간 증가</option></select></label>
+        <div class="lab-result" role="status"></div>
+        <details><summary>AI로 조사 방법 검토하기</summary><p>“내 결론은 오후에 이용자가 더 많다는 거야. 같은 사람이 여러 번 입장할 수 있어. 이 결론과 다른 결과가 나올 수 있는 상황을 하나 만들어 줘.”</p></details>
+      </article>
+      <article>
+        <img src="/assets/images/education/ai-coding.webp" width="1050" height="700" loading="lazy" decoding="async" alt="도장 카드와 노트북의 코드를 대조하며 오류를 찾는 학생">
+        <p>중학교 정보　/　173–186쪽</p>
+        <h3>열 번째 도장을 찍었는데<br>책갈피가 안 나왔다.</h3>
+        <p>행사 규칙은 도장 10개마다 책갈피 한 장입니다. 아이의 프로그램은 10개를 넘으면 한 장만 줍니다. 어떤 수에서 오류가 드러날까요?</p>
+        <label>도장 수<select data-stamp><option>9</option><option selected>10</option><option>11</option><option>20</option><option>21</option></select></label>
+        <div class="lab-result" data-bookmark role="status"></div>
+        <details><summary>AI로 검산하기</summary><p>“정답 코드는 아직 쓰지 마. 9, 10, 11, 20개일 때 지금 코드가 주는 장수만 표로 보여 줘. 행사 규칙과는 내가 비교할게.”</p></details>
+      </article>
+    </div>
+  </section>
+  <section id="ai-courses" class="edu-catalog">
+    <p class="eyebrow">Programs</p>
+    <h2>가정에서 이어가는 AI 활용 수업</h2>
+    <p class="edu-intro">학부모 대상 운영 예시입니다. 2시간 강연에서는 질문과 검증을 연습하고, 4시간 워크숍에서는 자녀의 과제에 맞춘 활동지까지 만듭니다.</p>
+    <div class="edu-list">
+      <details open><summary>01　탐구 주제 정하기</summary>
+        <p>과제 안내문에서 AI 사용 범위와 평가 기준을 먼저 확인합니다. 통학 조사라면 ‘학생 수가 줄어도 통학 시간이 길어질 수 있을까?’처럼 자료로 답할 질문을 정합니다. 아이가 직접 초안을 쓴 뒤 검토할 부분을 고릅니다.</p>
+        <p class="edu-audience">결과물 · 아이가 고른 탐구 질문과 조사 계획</p>
+      </details>
+      <details><summary>02　AI 답변과 출처 확인하기</summary>
+        <p>AI가 제시한 출처를 직접 열어 저자와 날짜, 원문을 확인합니다. 아이와 함께 문장마다 근거가 있는 부분에 밑줄을 긋고, 확인하지 못한 내용은 다음 조사 질문으로 남깁니다.</p>
+        <p class="edu-audience">결과물 · 주장과 근거를 나란히 정리한 확인표</p>
+      </details>
+      <details><summary>03　자기 말로 발표하기</summary>
+        <p>화면을 닫고 아이가 조사한 내용과 아직 모르는 점을 1분 동안 설명하게 합니다. AI에게 청중의 입장에서 질문을 받아 보고, 답하기 어려웠던 부분은 원자료로 돌아가 확인합니다.</p>
+        <p class="edu-audience">결과물 · 1분 발표문과 예상 질문</p>
+      </details>
+    </div>
+    <p class="edu-note">자녀의 이름과 학교 등 개인정보를 뺀 예시 자료를 사용합니다. 과제별 AI 사용 범위는 학교의 안내를 먼저 확인합니다.</p>
+  </section>
+  <p class="pai-note">전자책 37차 원고의 예시를 웹 체험용으로 재구성했습니다. 교실과 기기 화면은 수업 내용을 설명하기 위해 AI로 제작한 예시입니다. 체험 중 외부 AI에 데이터를 보내지 않습니다.</p>
+  <section class="edu-contact">
+    <h2>학부모 AI 활용 강연을 준비하시나요?</h2>
+    <p>자녀의 학년대와 예상 참여 인원, 희망 일정, 궁금한 과제 유형을 알려주세요.</p>
+    <a class="button button-primary" href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>
+  </section>
+  <a class="edu-skip" href="/education/#courses">← 전체 교육 과정 보기</a>
+</article>
+<script defer src="/assets/js/course-lab.js"></script>

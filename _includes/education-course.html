@@ -1,0 +1,22 @@
+{% assign course_item = include.program %}
+    <details class="edu-course">
+      <summary>
+        <span class="edu-name"><small>{{ course_item.field }}</small>{{ course_item.title }}</span>
+        <span class="edu-duration">{{ course_item.duration }}</span>
+        <span class="edu-goal">{{ course_item.outcome }}</span>
+        <span class="edu-group">{{ course_item.audience }} · {{ course_item.level }}</span>
+      </summary>
+      <div class="edu-plan">
+        <div>
+          <h3>수업 순서</h3>
+          <ol>{% for step in course_item.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+        </div>
+        <div>
+          <h3>교육 결과물</h3>
+          <p>{{ course_item.result }}</p>
+          <h3>준비 환경</h3>
+          <p>{{ course_item.setup }}</p>
+          <a class="button button-primary" aria-label="{{ course_item.title }} 과정 문의하기" href="mailto:{{ site.company.email }}">이 과정 문의하기 ↗</a>
+        </div>
+      </div>
+    </details>

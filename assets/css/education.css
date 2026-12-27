@@ -54,3 +54,38 @@
   @keyframes edu-in { from { opacity:0; transform:translateY(6px); } }
 }
 .edu-track img.edu-workshop { object-position:center 35%; }
+
+.edu-catalog { margin-inline:4%; padding-top:clamp(60px,7.5vw,100px); word-break:keep-all; overflow-wrap:anywhere; }
+.edu-intro { margin:18px 0 6px; line-height:1.7; color:var(--muted); }
+.edu-skip { display:inline-block; padding:12px 0; margin-bottom:20px; font-weight:650; color:#315639; }
+.edu-course { border-top:1px solid var(--border); }
+.edu-course:last-child { border-bottom:1px solid var(--border); }
+.edu-course summary {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto 32px;
+  grid-template-areas:"name goal duration toggle" "name group duration toggle";
+  align-items:center; gap:6px 3%; padding:26px 0; cursor:pointer; list-style:none;
+}
+.edu-course summary::-webkit-details-marker { display:none; }
+.edu-course summary::after { grid-area:toggle; content:'+'; display:grid; place-items:center; height:32px; border-radius:50%; font-size:22px; line-height:1; background:#e9eae6; }
+.edu-course[open] summary::after { content:'−'; background:#202021; color:white; }
+.edu-name { grid-area:name; font-size:clamp(19px,1.75vw,24px); line-height:1.35; font-weight:750; letter-spacing:-.045em; }
+.edu-name small { display:block; font-size:14px; color:#315639; letter-spacing:0; margin-bottom:6px; }
+.edu-goal { grid-area:goal; line-height:1.6; }
+.edu-group { grid-area:group; font-size:14px; color:var(--muted); }
+.edu-duration { grid-area:duration; font-size:15px; font-weight:650; white-space:nowrap; }
+.edu-plan { display:grid; grid-template-columns:1.2fr 1fr; gap:6%; padding:clamp(20px,3vw,40px); margin-bottom:28px; background:#f0f1ed; border-radius:22px; line-height:1.7; }
+.edu-plan h3 { margin-bottom:10px; font-size:18px; }
+.edu-plan p,.edu-plan li { color:#494c47; }
+.edu-plan ol { list-style:decimal; padding-left:1.35em; }
+.edu-plan li+li { margin-top:10px; }
+.edu-plan p+h3,.edu-plan a { margin-top:22px; }
+@media(max-width:760px) {
+  .edu-catalog { margin-inline:2%; }
+  .edu-course summary { grid-template-columns:1fr auto 32px; grid-template-areas:"name name toggle" "goal goal goal" "group duration duration"; gap:12px 8px; padding:22px 0; }
+  .edu-duration,.edu-group { font-size:13px; }
+  .edu-plan { grid-template-columns:1fr; gap:24px; font-size:15px; }
+}
+.edu-skip + .edu-skip { margin-inline-start:24px; }
+@media(max-width:560px) {
+  .edu-skip + .edu-skip { display:block; width:fit-content; margin:-20px 0 20px; }
+}

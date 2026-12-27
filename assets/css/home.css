@@ -8,8 +8,11 @@
 .bb-hero{min-height:clamp(590px,79svh,850px);display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 115%,#252339,transparent 65%),#121317}
 .bb-heading{position:relative;z-index:1;margin-top:clamp(70px,10vh,130px);width:100%}
 .bb-heading p:first-child{letter-spacing:.06em;color:#d1cfdd;font-size:clamp(14px,1.4vw,18px)}
-.bb h1{font-size:clamp(36px,8vw,110px);line-height:1.06;letter-spacing:-.073em;margin:20px auto 16px}
-.bb h1+p{font-size:clamp(20px,2.2vw,32px);color:#eeedf5;font-weight:550}
+.bb h1{font-size:clamp(36px,8vw,110px);line-height:1.06;letter-spacing:-.045em;margin:20px auto 16px}
+.bb-heading .bb-offer{font-size:clamp(20px,2.2vw,32px);color:#eeedf5;font-weight:550}
+.bb-heading .bb-audience{margin:10px 12px 0;color:#c9c9d4;font-size:clamp(16px,1.4vw,20px)}
+.bb-offer,.bb-audience{word-break:keep-all;text-wrap:balance}
+.bb-offer span,.bb-audience span{display:inline-block}
 .bb-hero canvas{display:block;width:100%;height:clamp(190px,32svh,350px);margin-top:auto;background:url('/assets/images/me-wave.webp') center/cover}
 .bb-hero canvas.ready{background:none}
 .bb-motion{position:absolute;bottom:20px;right:20px;z-index:2;width:44px;height:44px;background:#272733de;border:1px solid #ffffff4d;border-radius:50%;color:white;font-size:14px}
@@ -51,7 +54,12 @@
 .bb{margin-top:4px}
 .bb-hero,.bb-field,.bb-contact{border-radius:24px}
 .bb-hero{min-height:clamp(495px,68svh,620px)}
-.bb-heading{margin-top:62px}
+.bb-heading{margin-top:clamp(36px,7svh,62px)}
+.bb-heading .bb-audience{font-size:15px}
+.bb-heading .bb-actions a{padding-inline:clamp(9px,3.4vw,16px)}
+@media(max-width:470px){
+.bb-offer span,.bb-audience span{display:block}
+}
 .bb h1{font-size:10vw}
 .bb-actions{gap:7px;margin-top:24px}
 .bb-actions a{padding:12px 13px;font-size:14px}
@@ -74,4 +82,7 @@
 .bb-items img{aspect-ratio:1.65}
 .bb-items img[data-photo="gnu.webp"]{object-position:center 43%}
 
-.bb-physical img,.bb-items img[data-photo="ulsan.webp"]{aspect-ratio:auto}
+.bb-physical img{aspect-ratio:auto}
+@media(max-width:700px){
+.bb-items img[data-photo="ulsan.webp"]{aspect-ratio:auto}
+}

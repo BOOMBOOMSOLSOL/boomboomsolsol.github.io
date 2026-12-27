@@ -1,0 +1,66 @@
+{% assign lessons = site.data.edtech_lessons[page.product] %}
+{% assign count = lessons | size %}
+<div class="lesson" data-lessons>
+  <header>
+    <div>
+      <p>{% if count == 1 %}ThinkLab　/　중1 과학 · 1주차{% else %}대구광역시 중구 진로진학지원센터{% endif %}</p>
+      <h2>{% if count == 1 %}과학자처럼 질문하기{% else %}중구 AI 활용 교실{% endif %}</h2>
+    </div>
+    <span>수업 체험</span>
+  </header>
+  {% if count > 1 %}
+  <div class="lesson-picker" role="group" aria-label="주차 선택" hidden>
+    {% for lesson in lessons %}<button type="button" aria-controls="lesson-{{ page.product }}-{{ forloop.index }}" aria-pressed="{{ forloop.first }}">{{ forloop.index }}주차 <strong>{{ lesson.name }}</strong></button>{% endfor %}
+  </div>
+  {% endif %}
+  {% for lesson in lessons %}
+  {% assign key = page.product | append: '-' | append: forloop.index %}
+  {% assign peak = 0 %}
+  {% for bar in lesson.bars %}{% if bar[1] > peak %}{% assign peak = bar[1] %}{% endif %}{% endfor %}
+  <section id="lesson-{{ key }}" class="lesson-unit" aria-labelledby="title-{{ key }}">
+    <h3 id="title-{{ key }}">{{ lesson.title }}</h3>
+    <div class="lesson-grid">
+      <div class="lesson-evidence">
+        <figure>
+          <figcaption>{{ lesson.chart }} <small>모의 자료</small></figcaption>
+          <div class="lesson-plot">
+            {% for bar in lesson.bars %}
+            <div><b>{{ bar[1] }}{{ lesson.unit }}</b><i style="height:{{ bar[1] | times: 68.0 | divided_by: peak }}%" aria-hidden="true"></i><span>{{ bar[0] }}</span></div>
+            {% endfor %}
+          </div>
+        </figure>
+        <p>{{ lesson.note }}</p>
+        <blockquote><strong>{% if count == 1 %}친구의 첫 생각{% else %}AI 답변 예시{% endif %}</strong>{{ lesson.claim }}</blockquote>
+      </div>
+      <div class="lesson-task">
+        <ol hidden aria-label="학습 단계"><li>자료 읽기</li><li>근거 쓰기</li><li>결과 비교</li></ol>
+        <div data-step>
+          <fieldset>
+            <legend tabindex="-1">{{ lesson.question }}</legend>
+            {% for option in lesson.answers %}
+            <label><input type="radio" name="answer-{{ key }}" value="{{ option[0] }}" {% if option[2] %}data-right{% endif %}><span>{{ option[0] }}</span></label>
+            <p class="lesson-feedback" hidden>{{ option[1] }}</p>
+            {% endfor %}
+          </fieldset>
+          <p role="status"></p>
+          <button type="button" data-next hidden disabled>근거 쓰기 →</button>
+        </div>
+        <div data-step>
+          <label tabindex="-1" for="note-{{ key }}">{{ lesson.prompt }}</label>
+          <textarea id="note-{{ key }}" maxlength="600" rows="6" placeholder="{{ lesson.hint }}"></textarea>
+          <div class="lesson-actions" hidden><button type="button" data-back>이전</button><button type="button" data-next disabled>결과 비교 →</button></div>
+        </div>
+        <div data-step hidden>
+          <h4 tabindex="-1">나의 탐구 기록</h4>
+          <p data-choice></p><p data-record></p>
+          <div class="lesson-actions"><button type="button" data-back>다시 쓰기</button><button type="button" data-save>기록 저장 ↓</button></div>
+        </div>
+        <details class="lesson-model"><summary>완성 답안 예시</summary><p>{{ lesson.model }}</p></details>
+        <details><summary>교사용 발문과 피드백</summary><p>{{ lesson.teacher }}</p></details>
+      </div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<p class="et-caption">수업 주제를 바탕으로 재구성한 예시입니다. 응답은 서버로 전송되지 않으며 새로고침하면 사라집니다.</p>
+<script defer src="/assets/js/edtech-lesson.js"></script>

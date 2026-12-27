@@ -1,0 +1,47 @@
+<div class="cn" data-connected hidden>
+  <div class="cn-head">
+    <h2>Connected <small>모의 강연</small></h2>
+    <button type="button" data-reset>↻ 처음부터</button>
+  </div>
+  <p class="cn-note">QR로 입장한 뒤의 체험입니다. 다른 청중의 반응은 예시이며, 입력한 내용은 이 화면에서만 사용됩니다.</p>
+  <div class="cn-room">
+    <div class="cn-wall">
+      <div class="cn-line">강연 화면 <span data-count></span></div>
+      <svg viewBox="0 0 400 205" aria-hidden="true"><g data-edges></g><g data-stars></g></svg>
+      <div aria-live="polite" aria-atomic="true">
+        <strong data-title></strong>
+        <p data-detail></p>
+      </div>
+      <div data-chart hidden></div>
+    </div>
+    <div class="cn-phone">
+      <div class="cn-line">내 휴대폰 <span data-index></span></div>
+      <div data-panel>
+        <h3 tabindex="-1">나만의 빛을 띄워 주세요.</h3>
+        <p>별을 누르면 강연 화면 속 다른 별들과 연결됩니다.</p>
+        <button type="button" data-join><span aria-hidden="true">✦</span>내 별 띄우기</button>
+      </div>
+      <div data-panel hidden>
+        <h3 tabindex="-1">AI로 과제를 준비할 때 가장 어려운 점은?</h3>
+        <div class="cn-options" data-poll></div>
+        <button type="button" class="cn-primary" data-next disabled>질문 게시판으로 →</button>
+      </div>
+      <div data-panel hidden>
+        <h3 tabindex="-1">무엇이 궁금한가요?</h3>
+        <p>아래 질문 중 하나에 공감하면 강사의 답변 예시를 볼 수 있습니다.</p>
+        <div class="cn-options" data-board></div>
+        <label for="cn-question">내 익명 질문 · 화면 표시 전용</label>
+        <textarea rows="2" id="cn-question" maxlength="100" placeholder="개인정보 없이 100자 이내로 적어 주세요."></textarea>
+        <button type="button" data-post disabled>강연 화면에 띄우기 ↑</button>
+        <p role="status" data-feedback></p>
+        <button type="button" class="cn-primary" data-finish>강사 답변 보기 →</button>
+      </div>
+      <div data-panel hidden>
+        <h3 tabindex="-1">강사의 답변 예시</h3>
+        <p data-answer></p>
+        <button type="button" class="cn-primary" data-return>다른 질문 살펴보기</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script defer src="/assets/js/connected-stage.js"></script>

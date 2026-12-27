@@ -1,0 +1,6 @@
+<nav class="et-family" aria-label="EdTech 제품군">
+  <a href="/education/edtech/" {% unless page.product %}aria-current="page"{% endunless %}>{% if page.product %}EdTech{% else %}전체 보기{% endif %}</a>
+  {% for item in site.data.edtech_cases %}
+  <a href="/education/edtech/{{ item.slug }}/" {% if page.product == item.slug %}aria-current="page"{% endif %}>{{ item.name | remove: ' 제작' }}</a>
+  {% endfor %}
+</nav>

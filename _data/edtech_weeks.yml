@@ -1,0 +1,30 @@
+[
+  {
+    "title": "1주차 · 화성 생존 기지",
+    "credit": "NASA/JPL-Caltech · 화성 관측 이미지",
+    "source": "https://science.nasa.gov/resource/mars-planet-globe/",
+    "path": "/media/mars-01.jpg",
+    "alt": "붉은 화성의 지형이 보이는 행성 전체 모습"
+  },
+  {
+    "title": "2주차 · 미래 도시",
+    "credit": "Wanmei Liang, NASA Earth Observatory · 실제 도시 관측 자료",
+    "source": "https://science.nasa.gov/missions/landsat/landsat-reveals-role-of-green-spaces-in-cooling-cities/",
+    "path": "/media/login-city.jpg",
+    "alt": "도시와 주변 지형을 위에서 살펴본 사나의 위성 영상"
+  },
+  {
+    "title": "3주차 · 미래 구조 로봇",
+    "credit": "NIST · 대응 로봇 성능 평가 이미지의 일부",
+    "source": "https://www.nist.gov/programs-projects/performance-emergency-response-robots",
+    "path": "/media/login-robots.jpg",
+    "alt": "장애물 위에서 성능을 평가하는 지상 대응 로봇"
+  },
+  {
+    "title": "4주차 · 외계 생명체의 흔적",
+    "credit": "NASA, ESA, Gregory Bacon (STScI) · 외계행성 상상도",
+    "source": "https://science.nasa.gov/asset/webb/exoplanet-illustration/",
+    "path": "/media/login-exoplanet.jpg",
+    "alt": "별 주위를 도는 외계행성을 표현한 상상도이며 생명체 발견 사진은 아님"
+  }
+]
