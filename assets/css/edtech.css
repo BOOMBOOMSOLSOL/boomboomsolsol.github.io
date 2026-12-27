@@ -232,6 +232,7 @@
 .cn [data-chart] i { height:8px; border-radius:6px; background:linear-gradient(90deg,#8986ff,#7affef); }
 .cn-phone { background:#181b31; }
 .cn-phone h3 { margin:24px 0 10px; font-size:21px; line-height:1.4; }
+.cn-phone h4 { margin:20px 0 6px; padding-top:16px; border-top:1px solid #ffffff30; font-size:15px; color:#c7eaff; }
 .cn-phone button { width:100%; }
 .cn-phone [data-join] { padding:26px 0 36px; color:#c7eaff; }
 .cn-phone [data-join] span { display:grid; place-items:center; width:130px; height:130px; margin:0 auto 18px; font-size:72px; background:radial-gradient(#4266c4,#283365 55%,#172041); border-radius:50%; color:white; text-shadow:0 0 22px #92faff; }

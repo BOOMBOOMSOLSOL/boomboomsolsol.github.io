@@ -9,6 +9,11 @@
     ['출처 확인', 'AI가 알려 준 자료를 그대로 인용해도 되나요?', '먼저 원문을 열어 저자와 발행일을 확인하세요. AI가 인용한 문장을 찾아 앞뒤 맥락과 수치가 같은지 비교하세요. 원문을 찾을 수 없다면 근거로 쓰지 마세요.'],
     ['내 말로 발표하기', 'AI가 쓴 문장을 어떻게 내 말로 바꾸나요?', '화면을 잠시 닫고 친구에게 핵심을 한 문장으로 설명해 보세요. 직접 관찰한 사례를 덧붙이고, 원문을 다시 열어 뜻이 바뀌지 않았는지 확인하세요.']
   ];
+  const followups = [
+    '같은 주제를 우리 반에서 하루 동안 조사한다면, 무엇을 세어 볼 수 있을까요?',
+    '우리 학교 학생 30명을 조사한 결과를 “전국 학생”의 이야기로 소개해도 될까요? 어떤 표현으로 고치면 좋을까요?',
+    '친구가 “왜 그렇게 생각해?”라고 묻는다면, 직접 관찰한 어떤 장면을 들려주겠어요?'
+  ];
   const counts = [7, 12, 5];
   const hearts = [4, 8, 6];
   const audience = counts.reduce((a,b) => a+b, 0);
@@ -101,6 +106,7 @@
       const i = liked ?? vote;
       display(liked===null?'투표 주제와 관련된 질문':'공감한 질문',topics[i][1]);
       get('answer').textContent = topics[i][2];
+      get('followup').textContent = followups[i];
     }
     if(focus) {
       panels[step].querySelector('h3').focus({preventScroll:true});
