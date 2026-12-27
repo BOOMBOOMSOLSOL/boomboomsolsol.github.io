@@ -1,95 +1,67 @@
 ---
 layout: "default"
-title: "홈"
-description: "국어 어휘부터 수학 연산, 영어 단어와 상식까지. 붐붐솔솔의 학습 앱과 새로운 소식을 만나보세요."
+title: "붐붐솔솔 | AI, EdTech, Physical AI"
+description: "AI 활용, 마이크로러닝, 모방학습과 휴머노이드 강화학습을 위한 AI, EDTECH, PHYSICAL AI 교육 전문 업체입니다."
+extra_css: '<link rel="stylesheet" href="/assets/css/home.css">'
 ---
-
-
-<section class="site-container home-hero">
-  <div>
-    <p class="eyebrow">Studio</p>
-    <h1>일상의 학습을 더 즐겁게</h1>
-    <p class="hero-description">붐붐솔솔은 학습이 자연스러워지는 앱을 만드는 소프트웨어 스튜디오입니다.<br>작은 습관이 큰 변화를 만든다고 믿습니다.</p>
-  </div>
-  <div class="hero-apps" aria-label="붐붐솔솔 학습 앱">
-    {% for app in site.data.apps %}<a class="hero-app hero-{{ app.id }}" href="{{ app.url }}"><img src="{{ app.icon }}" alt="" width="80" height="80" decoding="async"><span>{{ app.name }}</span><small>{{ app.status }}</small></a>{% endfor %}
-  </div>
-</section>
-<section class="site-container section-space" id="our-apps" aria-labelledby="apps-title">
-  <div class="section-heading"><div><p class="eyebrow">Apps</p><h2 id="apps-title">우리가 만드는 앱</h2></div><a class="text-link" href="/download/">다운로드 안내 <span aria-hidden="true">↗</span></a></div>
-  <div class="app-grid">{% for app in site.data.apps %}{% include app-card.html app=app heading=3 %}{% endfor %}</div>
-</section>
-
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-0 pb-24 md:pb-32 relative overflow-hidden">
-  <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-center relative z-10">
-    <div class="reveal md:col-span-5">
-      <p class="inline-block rounded-full px-3 py-1 text-[11px] uppercase tracking-[0.15em] font-medium bg-sage/10 text-sage-dark mb-6">
-        붐붐솔솔의 생각
-      </p>
-      <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight mb-6">
-        작고 쉽게, 즐겁게 조금씩.
-      </h2>
-      <p class="text-base md:text-lg text-sub leading-relaxed">
-        붐붐솔솔은 마이크로 학습을 만듭니다.
-        학습을 작게 나누어 쉽게 시작하고, 즐겁게 조금씩 쌓아가도록.
-      </p>
+<div class="bb">
+  <section class="bb-hero" aria-labelledby="bb-title">
+    <div class="bb-heading">
+      <p>AI　·　EdTech　·　Physical AI</p>
+      <h1 id="bb-title" lang="en">Beyond Learning.</h1>
+      <p>배움의 다음을 설계합니다.</p>
+      <div class="bb-actions"><a href="/education/">교육 알아보기 <span aria-hidden="true">↗</span></a><a href="#our-apps">학습 앱 살펴보기 <span aria-hidden="true">↓</span></a></div>
     </div>
-    <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 stagger">
-      <div class="reveal bg-white/50 ring-1 ring-white/50 p-1 rounded-[1.5rem] backdrop-blur-sm shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)]">
-        <div class="bg-surface rounded-[calc(1.5rem-0.25rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] p-6">
-          <div class="w-10 h-10 rounded-xl bg-sage/10 flex items-center justify-center mb-4">
-            <svg aria-hidden="true" focusable="false" width="20" height="20" class="site-icon text-sage-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h4M9 16h2"/></g></svg>
-          </div>
-          <p class="font-bold text-ink mb-1">작게 배워요</p>
-          <p class="text-sm text-sub leading-relaxed">한 번에 하나씩, 부담 없는 작은 배움.</p>
-        </div>
+    <canvas aria-hidden="true"></canvas>
+    <button class="bb-motion" type="button" hidden aria-label="웨이브 일시 정지">Ⅱ</button>
+  </section>
+  <section class="bb-vision">
+    <p class="bb-label">Our Vision</p>
+    <h2>기술이 발전할수록<br>배움의 방식도 달라져야 합니다.</h2>
+    <p>AI가 내놓은 답을 검증하고, 학생의 반응에 맞춰 수업을 바꾸고,<br class="desktop-break"> 가상 환경에서 배운 동작을 실제 로봇으로 확인합니다.</p>
+  </section>
+  <div class="bb-fields">
+    {% for f in site.data.education %}
+    <section class="bb-field bb-{{ f.id }}">
+      <div>
+        <p class="bb-label">{{ f.name }}</p>
+        {% case f.id %}
+        {% when 'ai' %}<h2>일하는 방식에<br>AI를 더합니다.</h2><p>생성형 AI와 Python으로 데이터를 분석하고 반복 업무를 자동화합니다. 결과를 원본과 대조해 오류를 찾는 법까지 익힙니다.</p>
+        {% when 'edtech' %}<h2>학생의 답에서<br>다음 수업이 시작됩니다.</h2><p>한 가지 개념에 집중하는 마이크로러닝 수업을 설계합니다. 학생이 어디서 막혔는지 살펴보고 다음 질문과 피드백을 만듭니다.</p>
+        {% when 'physical' %}<h2>가상에서 배운 동작을<br>현실로 옮깁니다.</h2><p>시범을 보고 물체를 옮기는 로봇 팔부터 스스로 균형을 잡는 휴머노이드까지. 모방학습과 강화학습을 통해 피지컬 AI의 원리를 익힙니다.</p>
+        {% endcase %}
+        <a href="/education/#edu-{{ f.id }}">{{ f.name }} 교육 알아보기 <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="reveal bg-white/50 ring-1 ring-white/50 p-1 rounded-[1.5rem] backdrop-blur-sm shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)]">
-        <div class="bg-surface rounded-[calc(1.5rem-0.25rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] p-6">
-          <div class="w-10 h-10 rounded-xl bg-sage/10 flex items-center justify-center mb-4">
-            <svg aria-hidden="true" focusable="false" width="20" height="20" class="site-icon text-sage-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4Z"/></g></svg>
-          </div>
-          <p class="font-bold text-ink mb-1">쉽게 시작해요</p>
-          <p class="text-sm text-sub leading-relaxed">짧고 쉬운 학습으로 가볍게 시작해요.</p>
-        </div>
-      </div>
-      <div class="reveal bg-white/50 ring-1 ring-white/50 p-1 rounded-[1.5rem] backdrop-blur-sm shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)]">
-        <div class="bg-surface rounded-[calc(1.5rem-0.25rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] p-6">
-          <div class="w-10 h-10 rounded-xl bg-sage/10 flex items-center justify-center mb-4">
-            <svg aria-hidden="true" focusable="false" width="20" height="20" class="site-icon text-sage-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 9h.01M16 9h.01M8 14a4.5 4.5 0 0 0 8 0"/></g></svg>
-          </div>
-          <p class="font-bold text-ink mb-1">즐겁게 익혀요</p>
-          <p class="text-sm text-sub leading-relaxed">하나씩 알아가는 재미를 느끼며.</p>
-        </div>
-      </div>
-      <div class="reveal bg-white/50 ring-1 ring-white/50 p-1 rounded-[1.5rem] backdrop-blur-sm shadow-[0_2px_12px_-4px_rgba(0,0,0,0.03)]">
-        <div class="bg-surface rounded-[calc(1.5rem-0.25rem)] shadow-[inset_0_1px_1px_rgba(255,255,255,0.8)] p-6">
-          <div class="w-10 h-10 rounded-xl bg-sage/10 flex items-center justify-center mb-4">
-            <svg aria-hidden="true" focusable="false" width="20" height="20" class="site-icon text-sage-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></g></svg>
-          </div>
-          <p class="font-bold text-ink mb-1">조금씩 쌓아가요</p>
-          <p class="text-sm text-sub leading-relaxed">매일의 작은 배움이 나의 성장이 되도록.</p>
-        </div>
-      </div>
+      <img src="/assets/images/talks/{{ f.image }}.webp" alt="{{ f.alt }}" loading="lazy">
+    </section>
+    {% endfor %}
+  </div>
+  <section id="our-apps" class="bb-learning">
+    <p class="bb-label">Microlearning</p>
+    <h2>작게 배우고, 꾸준히 성장합니다.</h2>
+    <p>단어 하나, 연산 원리 하나에 집중하는 짧은 학습.<br>매일 이어갈 수 있도록 앱에 담았습니다.</p>
+    <div class="bb-icons">
+      {% for app in site.data.apps %}<a href="{{ app.url }}"><img src="{{ app.icon }}" width="100" height="100" loading="lazy" alt=""><strong>{{ app.name }}</strong><small>{{ app.status }}</small></a>{% endfor %}
     </div>
-  </div>
-</section>
-
-
-
-<section style="background-color: #F5A623;">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center">
-    <h2 class="reveal text-2xl md:text-3xl font-extrabold text-white leading-snug mb-4">
-      소식이 궁금하신가요?
-    </h2>
-    <p class="reveal text-base text-white/80 max-w-[40ch] mx-auto leading-relaxed">
-      새로운 앱 출시와 업데이트 소식을 가장 먼저 전해드립니다.
-    </p>
-  </div>
-</section>
-
-
-<section class="site-container section-space" aria-labelledby="stories-title">
-  <div class="section-heading"><div><h2 id="stories-title">Breeze</h2></div><a class="text-link" href="/breeze/">모든 글 보기 <span aria-hidden="true">↗</span></a></div>
-  <div class="story-grid">{% for post in site.posts limit:2 %}<article class="story-card">{% if post.image %}<a href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image }}" alt="" loading="lazy" decoding="async"></a>{% endif %}<div><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y.%m.%d' }}</time><h3><a href="{{ post.url }}">{{ post.title }}</a></h3><p>{{ post.excerpt | strip_html | truncate: 90 }}</p></div></article>{% endfor %}</div>
-</section>
+    <a class="button button-primary" href="/apps/">모든 앱 살펴보기 ↗</a>
+  </section>
+  {% if site.data.me_talks and site.data.me_talks.size > 0 %}
+  {% assign talks = site.data.me_talks | sort: 'date' | reverse %}
+  <section class="bb-feed">
+    <div class="bb-row"><h2>교육 현장</h2><a href="/me/#me-talks-title">강의·강연 이력 보기 ↗</a></div>
+    <div class="bb-items">{% for talk in talks limit:4 %}<article><img data-photo="{{ talk.photo | split: "/" | last | escape }}" src="{{ talk.photo | relative_url | escape }}" alt="{{ talk.alt | escape }}" loading="lazy"><p>{{ talk.host | escape }}</p><h3>{{ talk.title | escape }}</h3></article>{% endfor %}</div>
+  </section>
+  {% endif %}
+  <section class="bb-feed">
+    <div class="bb-row"><h2 id="stories-title">Breeze</h2><a href="/breeze/">모든 글 보기 ↗</a></div>
+    {% for post in site.posts limit:3 %}
+    <a href="{{ post.url }}" class="bb-post"><time datetime="{{ post.date | date: '%F' }}">{{ post.date | date: '%Y.%m.%d' }}</time><div><h3>{{ post.title | escape }}</h3><p>{{ post.description | escape }}</p></div><span aria-hidden="true">↗</span></a>
+    {% endfor %}
+  </section>
+  <section class="bb-contact">
+    <h2>함께, 배움의 다음을 설계합니다.</h2>
+    <p>교육과 강연, 기술 협업에 관한 이야기를 기다립니다.</p>
+    <div class="bb-actions"><a href="mailto:{{ site.company.email }}?subject=교육%20문의">교육 문의하기 ↗</a><a href="/me/">대표 소개 ↗</a></div>
+  </section>
+</div>
+<script defer src="/assets/js/home.js"></script>

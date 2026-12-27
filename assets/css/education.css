@@ -1,0 +1,56 @@
+.edu { width:min(1160px,100% - 32px); margin:24px auto 80px; letter-spacing:-.035em; }
+.edu [hidden] { display:none; }
+.edu [id] { scroll-margin-top:110px; }
+.edu h1,.edu h2,.edu h3 { font-weight:800; letter-spacing:-.055em; line-height:1.23; text-wrap:balance; }
+.edu h2 { font-size:clamp(30px,4vw,52px); }
+.edu-hero { text-align:center; background:#252628; color:white; border-radius:34px; overflow:hidden; padding-top:clamp(50px,6vw,76px); }
+.edu-hero p { font-size:clamp(16px,1.6vw,22px); color:#dedee5; }
+.edu-hero p:first-child { font-size:16px; letter-spacing:.015em; font-weight:600; }
+.edu h1 { font-size:clamp(36px,5.7vw,76px); margin:14px 18px; }
+.edu-hero a { display:inline-flex; gap:14px; background:white; color:#222; padding:13px 22px; border-radius:50px; margin:28px 0 8px; font-size:15px; font-weight:650; }
+.edu-hero img { width:100%; height:clamp(140px,20vw,256px); object-fit:cover; object-position:bottom; transform:rotate(180deg); }
+.edu-vision,.edu-panel { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:6%; }
+.edu-vision,#programs,.edu-gallery { margin-inline:4%; padding-block:clamp(60px,7.5vw,100px); }
+.edu-vision,#programs { border-bottom:1px solid var(--border); }
+.edu-vision>p,.edu-contact p { font-size:clamp(17px,1.5vw,20px); line-height:1.85; color:var(--muted); }
+.edu-tabs { display:flex; width:fit-content; background:#eaeae6; padding:5px; border-radius:40px; margin:30px 0; }
+.edu-tabs a { padding:12px clamp(13px,2.4vw,32px); font-size:clamp(14px,1.6vw,18px); font-weight:650; letter-spacing:-.015em; border-radius:36px; }
+.edu-tabs [aria-selected=true] { background:#202021; color:white; }
+.edu-tabs a:hover,.edu-hero a:hover { box-shadow:0 0 0 2px #939994; }
+.edu-panel { align-items:start; margin-top:36px; }
+.edu-visual img,.edu-track img { width:100%; aspect-ratio:1.85; object-fit:cover; border-radius:22px; }
+.edu-visual h3 { margin-top:24px; font-size:clamp(24px,2.3vw,32px); }
+.edu-list details { border-bottom:1px solid var(--border); }
+.edu-list summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 0; font-size:clamp(18px,1.6vw,22px); font-weight:700; }
+.edu-list summary::-webkit-details-marker { display:none; }
+.edu-list summary:after { content:'+'; font-weight:400; font-size:24px; line-height:1; }
+.edu-list [open] summary:after { content:'−'; }
+.edu-list p { line-height:1.75; color:var(--muted); }
+.edu-list .edu-audience { font-size:14px; color:var(--green); font-weight:700; margin-bottom:8px; }
+.edu-list a { display:inline-block; padding:14px 0 22px; font-weight:650; color:#315639; }
+.edu-row,.edu-controls { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.edu-controls button { width:44px; height:44px; border-radius:50%; background:#e9eae6; font-size:22px; }
+.edu-controls button:disabled { opacity:.4; cursor:default; }
+.edu-note { margin:14px 0 24px; font-size:14px; color:var(--muted); }
+.edu-track { display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:18px; }
+.edu-track figure { flex:0 0 calc(50% - 11px); min-width:0; scroll-snap-align:start; }
+.edu-track figcaption { margin-top:16px; font-size:18px; font-weight:650; }
+.edu-contact { text-align:center; padding:clamp(44px,6vw,80px) 6%; border-radius:32px; background:#e9eee7; }
+.edu-contact p { margin:20px 0 28px; }
+.edu :focus-visible { outline:3px solid #4284c5; outline-offset:3px; }
+@media(max-width:760px) {
+  .edu { margin-top:4px; }
+  .edu-hero,.edu-contact { border-radius:24px; }
+  .edu-vision,.edu-panel { grid-template-columns:1fr; gap:24px; }
+  .edu-vision,#programs,.edu-gallery { margin-inline:2%; }
+  .edu-track figure { flex-basis:90%; }
+  .edu-tabs { margin:22px 0; }
+  .edu-panel { margin-top:24px; }
+  .edu-visual h3 { margin-top:16px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .edu-panel,.edu-list details[open] p { animation:edu-in .35s ease-out; }
+  .edu-track { scroll-behavior:smooth; }
+  @keyframes edu-in { from { opacity:0; transform:translateY(6px); } }
+}
+.edu-track img.edu-workshop { object-position:center 35%; }

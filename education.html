@@ -1,0 +1,64 @@
+---
+layout: default
+title: Education
+permalink: /education/
+description: 생성형 AI와 업무 자동화, 마이크로러닝 수업 설계, 로봇 팔 모방학습과 휴머노이드 강화학습까지 붐붐솔솔의 교육 과정을 소개합니다.
+extra_css: '<link rel="stylesheet" href="/assets/css/education.css">'
+---
+<div class="edu">
+  <section class="edu-hero">
+    <p lang="en">Beyond Learning.</p>
+    <h1>배움의 다음을 설계합니다.</h1>
+    <p>AI · EdTech · Physical AI</p>
+    <a href="#programs">교육 과정 살펴보기 <span aria-hidden="true">↓</span></a>
+    <img src="/assets/images/me-wave.webp" alt="" fetchpriority="high">
+  </section>
+  <section class="edu-vision">
+    <div><p class="eyebrow">Our Vision</p><h2>원리를 이해하고,<br>직접 실험합니다.</h2></div>
+    <p>AI가 작성한 보고서는 원본 데이터와 대조합니다. 수업은 학생의 답을 보고 다듬습니다. 가상 환경에서 훈련한 로봇은 실제 움직임을 살펴봅니다. 붐붐솔솔의 수업에서는 결과를 직접 확인하고 개선하는 방법까지 배웁니다.</p>
+  </section>
+  <section id="programs" aria-labelledby="edu-title">
+    <p class="eyebrow">Education</p><h2 id="edu-title">핵심 교육 분야</h2>
+    <div class="edu-tabs" aria-label="교육 분야">
+      {% for field in site.data.education %}<a id="tab-{{ field.id }}" href="#edu-{{ field.id }}">{{ field.name }}</a>{% endfor %}
+    </div>
+    {% for field in site.data.education %}
+    <section class="edu-panel" id="edu-{{ field.id }}" aria-labelledby="tab-{{ field.id }}">
+      <div class="edu-visual">
+        <img src="/assets/images/talks/{{ field.image }}.webp" alt="{{ field.alt }}" loading="lazy">
+        <h3>{{ field.heading }}</h3>
+      </div>
+      <div class="edu-list">
+        {% for course in field.courses %}
+        <details>
+          <summary>{{ course.title }}</summary>
+          <p class="edu-audience">{{ course.audience }}</p>
+          <p>{{ course.body }}</p>
+          <a href="mailto:{{ site.company.email }}?subject={{ course.title | append: ' 교육 문의' | url_encode | replace: '+', '%20' }}">이 과정 문의하기 ↗</a>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+  </section>
+  <section class="edu-gallery" aria-labelledby="gallery-title">
+    <p class="eyebrow">Education Gallery</p>
+    <div class="edu-row"><h2 id="gallery-title">교육 현장</h2>
+      <div class="edu-controls" hidden><button aria-label="이전 사진">←</button><button aria-label="다음 사진">→</button></div>
+    </div>
+    <p class="edu-note">경상국립대학교 · 대구광역시 중구 진로진학지원센터 · 구미 로봇AI교육혁신센터 · 울산대학교 기계공학과</p>
+    <div class="edu-track" tabindex="0" role="region" aria-label="교육 현장 사진 모음">
+      <figure><img loading="lazy" src="/assets/images/talks/ulsan.webp" alt="강사와 수강생이 함께 Unitree R1의 동작을 관찰하는 모습"><figcaption>울산대학교 기계공학과 · 휴머노이드 제어</figcaption></figure>
+      <figure><img class="edu-workshop" loading="lazy" src="/assets/images/talks/workshop.webp" alt="GNU AI Pioneer 워크숍 3차 안내 배너와 강의실"><figcaption>경상국립대학교 · GNU AI Pioneer 워크숍</figcaption></figure>
+      <figure><img loading="lazy" src="/assets/images/talks/daegu-class.webp" alt="대구 AI 강연에서 강사와 청중이 함께 살펴보는 신경망"><figcaption>대구 · 수행평가부터 발표까지, AI 활용의 기술</figcaption></figure>
+      <figure><img loading="lazy" src="/assets/images/talks/rotic.webp" alt="구미 로봇AI교육혁신센터 입구"><figcaption>구미 · 로봇AI교육혁신센터</figcaption></figure>
+      <figure><img loading="lazy" src="/assets/images/talks/gumi.webp" alt="구미 강의실에 배치한 휴머노이드와 교재"><figcaption>구미 · 휴머노이드와 함께하는 피지컬 AI 교육</figcaption></figure>
+    </div>
+  </section>
+  <section class="edu-contact">
+    <h2>어떤 교육을 계획하시나요?</h2>
+    <p>교육 대상과 인원, 희망 일정과 장비를 알려주시면<br class="desktop-break"> 수업 목표에 맞춰 과정을 제안합니다.</p>
+    <a class="button button-primary" href="mailto:{{ site.company.email }}?subject=교육%20문의">교육 문의하기 ↗</a>
+  </section>
+</div>
+<script defer src="/assets/js/education.js"></script>

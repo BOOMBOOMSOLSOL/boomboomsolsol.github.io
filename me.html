@@ -1,0 +1,62 @@
+---
+layout: default
+extra_css: '<link rel="stylesheet" href="/assets/css/me.css">'
+title: 서재형 대표 | ME
+description: AI, EdTech, Physical AI 교육을 진행하고 마이크로러닝 기반의 어휘·수학 앱을 개발하는 붐붐솔솔 대표 서재형의 디지털 명함입니다.
+permalink: /me/
+robots: noindex, follow
+---
+<article class="me">
+  <section class="me-card" aria-labelledby="me-name">
+    <div class="me-wave">
+      <img src="/assets/images/me-wave.webp" alt="" fetchpriority="high">
+      <canvas aria-hidden="true"></canvas>
+      <button class="me-pause" type="button" hidden aria-label="웨이브 일시 정지">Ⅱ</button>
+    </div>
+    <div class="me-info">
+      <div>
+        <p class="me-fields" lang="en">AI · EDTECH · PHYSICAL AI</p>
+        <h1 id="me-name">{{ site.company.ceo }}</h1>
+        <p class="me-role">{{ site.company.name }} 대표</p>
+      </div>
+      <div class="me-bio">
+        <p>AI, EdTech, Physical AI를 가르칩니다.</p>
+        <p>생성형 AI로 업무를 자동화하고 디지털 도구로 수업을 설계하는 방법을 가르칩니다. 피지컬 AI 교육에서는 로봇 팔의 모방학습과 휴머노이드의 강화학습을 다룹니다.</p>
+        <p>앱을 설계할 때는 마이크로러닝을 기준으로 삼습니다. 한 번에 단어 하나, 연산 원리 하나에 집중하고 매일 짧게 반복할 수 있도록 어휘와 수학 앱을 만듭니다.</p>
+      </div>
+    </div>
+  </section>
+  <section class="me-contact" aria-labelledby="me-contact-title">
+    <h2 id="me-contact-title">연락처</h2>
+      <address>
+        <a href="tel:+821059495051">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2c1.5 3.4 3.6 5.5 7 7l2-3 5 2v4c0 1-1 2-3 1C10 20 4 14 3 6c-.3-2 0-3 1-3Z"/></svg>
+          010-5949-5051
+        </a>
+        <a href="mailto:{{ site.company.email }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+          {{ site.company.email }}
+        </a>
+        <a class="me-save" href="/me/jaehyeong.vcf" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M19 8v6m-3-3h6"/></svg>
+          연락처 저장
+        </a>
+      </address>
+  </section>
+  {% if site.data.me_talks and site.data.me_talks.size > 0 %}
+  {% assign talks = site.data.me_talks | sort: "date" | reverse %}
+  <section class="me-talks" aria-labelledby="me-talks-title">
+    <h2 id="me-talks-title">강의·강연 이력</h2>
+    {% for talk in talks %}
+    <article class="me-talk">
+      <img src="{{ talk.photo | relative_url | escape }}" alt="{{ talk.alt | escape }}" loading="lazy" decoding="async">
+      <div>
+        <p class="me-meta"><time datetime="{{ talk.date | date: '%Y-%m-%d' }}">{{ talk.date | date: "%Y.%m.%d" }}</time>{% if talk.end_date %} – <time datetime="{{ talk.end_date | date: '%Y-%m-%d' }}">{{ talk.end_date | date: "%m.%d" }}</time>{% endif %} · {{ talk.host | escape }}</p>
+        <h3>{{ talk.title | escape }}</h3>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+</article>
+<script defer src="/assets/js/home.js"></script>
