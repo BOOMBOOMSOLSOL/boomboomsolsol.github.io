@@ -109,7 +109,6 @@
 .et-banner .et-links a:first-child { background:var(--ink); color:var(--surface); }
 .et-banner figure { position:relative; margin:0; }
 .et-banner img { display:block; width:100%; height:auto; mask-image:linear-gradient(transparent,#000 9%); }
-.et-banner figcaption { position:absolute; bottom:12px; right:18px; font-size:11px; color:white; background:#0009; border-radius:20px; padding:4px 10px; }
 .et-lead { text-align:center; max-width:27em; margin:clamp(44px,6vw,84px) auto; padding-inline:12px; text-wrap:balance; font-size:clamp(21px,2.7vw,34px); font-weight:700; line-height:1.5; }
 @media(max-width:580px) {
   .et-banner { border-radius:23px; }
@@ -117,13 +116,12 @@
   .et-banner .et-links a { font-size:13px; padding:13px 11px; }
   .et-banner img { width:122%; max-width:none; margin-left:-11%; }
   [data-product="center"] .et-banner img { width:108%; margin-left:-4%; }
-  .et-banner figcaption { position:static; background:none; color:var(--tone); padding:8px; }
 }
 .et-product .et-story h2 { font-size:clamp(26px,3vw,38px); margin-bottom:18px; }
 .et-product .et-story h2~p { color:var(--muted); line-height:1.8; margin-bottom:10px; }
 .et-show { margin:auto; max-width:1000px; }
 .et-show h2 { font-size:clamp(26px,3.3vw,42px); }
-.et-caption,.et-live figcaption { font-size:14px; line-height:1.65; color:var(--muted); margin:14px 0 0; text-align:center; }
+.et-live figcaption { font-size:14px; line-height:1.65; color:var(--muted); margin:14px 0 0; text-align:center; }
 .et-workbook { padding:clamp(24px,5vw,64px); background:linear-gradient(120deg,#edf3e5,#d4e7df); border-radius:28px; }
 .et-workbook h2+p { margin:14px 0 24px; }
 .et-workbook legend { color:#385841; font-size:14px; font-weight:650; }
@@ -260,6 +258,5 @@
 .et-product .et-example { overflow:hidden; --inset:clamp(22px,3vw,38px); padding:var(--inset); }
 .et-detail-photo { position:relative; margin:calc(-1 * var(--inset)) calc(-1 * var(--inset)) 24px; }
 .et-detail-photo img { display:block; width:100%; height:auto; }
-.et-detail-photo figcaption { position:absolute; bottom:10px; right:12px; background:#000a; color:#fff; border-radius:16px; padding:4px 10px; font-size:11px; }
 .cn-room { scroll-margin-top:88px; }
 .cn-phone [data-feedback] { color:#adf2fe; }

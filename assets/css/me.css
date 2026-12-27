@@ -100,7 +100,7 @@
 .me-talks { scroll-margin-top: 96px; border-top: 1px solid var(--border); padding: 52px 3% 0; }
 .me-talk { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 6%; margin-top: 36px; }
 .me-talk + .me-talk { padding-top: 36px; border-top: 1px solid var(--border); }
-.me-talk img { width: 100%; border-radius: 22px; }
+.me-talk img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; }
 .me-talk h3 { margin: 10px 0 0; font-size: clamp(22px, 2.3vw, 32px); line-height: 1.35; font-weight: 750; }
 .me-talk p { color: var(--muted); line-height: 1.7; font-size: 17px; }
 .me-talk .me-meta { font-size: 15px; color: var(--green); font-weight: 650; }

@@ -46,7 +46,7 @@ robots: noindex, follow
   {% if site.data.me_talks and site.data.me_talks.size > 0 %}
   {% assign talks = site.data.me_talks | sort: "date" | reverse %}
   <section class="me-talks" aria-labelledby="me-talks-title">
-    <h2 id="me-talks-title">강의·강연 이력</h2>
+    <h2 id="me-talks-title">강의</h2>
     {% for talk in talks %}
     <article class="me-talk">
       <img src="{{ talk.photo | relative_url | escape }}" alt="{{ talk.alt | escape }}" loading="lazy" decoding="async">
@@ -56,6 +56,7 @@ robots: noindex, follow
       </div>
     </article>
     {% endfor %}
+    <p class="mt-6 text-sm muted">참여자 보호를 위해 인물이 등장하는 수업 장면은 실제 현장을 참고해 재구성했습니다.</p>
   </section>
   {% endif %}
 </article>

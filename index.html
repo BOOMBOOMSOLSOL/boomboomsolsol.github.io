@@ -52,8 +52,9 @@ extra_css: '<link rel="stylesheet" href="/assets/css/home.css">'
   {% if site.data.me_talks and site.data.me_talks.size > 0 %}
   {% assign talks = site.data.me_talks | sort: 'date' | reverse %}
   <section class="bb-feed">
-    <div class="bb-row"><h2>교육 현장</h2><a href="/me/#me-talks-title">강의·강연 이력 보기 ↗</a></div>
+    <div class="bb-row"><h2>교육 현장</h2><a href="/me/#me-talks-title">강의 보기 ↗</a></div>
     <div class="bb-items">{% for talk in talks limit:4 %}<article><img data-photo="{{ talk.photo | split: "/" | last | escape }}" src="{{ talk.photo | relative_url | escape }}" alt="{{ talk.alt | escape }}" loading="lazy"><p>{{ talk.host | escape }}</p><h3>{{ talk.title | escape }}</h3></article>{% endfor %}</div>
+    <p class="mt-6 text-sm muted">참여자 보호를 위해 인물이 등장하는 수업 장면은 실제 현장을 참고해 재구성했습니다.</p>
   </section>
   {% endif %}
   <section class="bb-feed">

@@ -1,12 +1,11 @@
 ---
 layout: default
 title: 피지컬 AI 교육 | 로봇 팔 모방학습·휴머노이드 강화학습
-description: 대학과 기업을 위한 피지컬 AI 실습 교육입니다. ROS 2, Isaac Sim과 Isaac Lab, OMX 모방학습, Unitree R1 강화학습과 Sim-to-Real까지 과정별 시간과 준비 장비를 비교해 보세요.
+description: 대학과 기업을 위한 피지컬 AI 실습 교육입니다. OMX 모방학습과 Unitree R1 강화학습의 차이를 살펴보고, 관절 제어와 균형 회복 판정을 직접 체험하세요.
 permalink: /education/physical-ai/
 extra_css: '<link rel="stylesheet" href="/assets/css/education.css"><link rel="stylesheet" href="/assets/css/physical-ai.css"><link rel="stylesheet" href="/assets/css/course-lab.css">'
 og_image: /assets/images/physical-ai/r1-portrait.webp
 ---
-{% assign programs = site.data.education_programs | where: 'field', 'Physical AI' %}
 <article class="edu pai field-course">
   <section class="pai-hero">
     <div>
@@ -15,7 +14,7 @@ og_image: /assets/images/physical-ai/r1-portrait.webp
       <p>관절 하나를 움직이는 첫 코드부터<br>휴머노이드가 균형을 잡는 순간까지.</p>
       <div class="pai-actions">
         <a href="#arm-lab">실습 체험하기 ↓</a>
-        <a href="#physical-courses">교육 과정 비교 ↓</a>
+        <a href="#field-records">교육 현장 보기 ↓</a>
       </div>
       <a class="field-mail" href="mailto:{{ site.company.email }}">교육 문의하기 ↗</a>
     </div>
@@ -24,7 +23,7 @@ og_image: /assets/images/physical-ai/r1-portrait.webp
       <img src="{{ page.og_image }}" width="1060" height="1220" fetchpriority="high" alt="실습실 지지대에 세워 둔 Unitree R1의 상체와 관절">
     </picture>
   </section>
-  <section class="pai-block field-records">
+  <section id="field-records" class="pai-block field-records">
     <p class="eyebrow">In the classroom</p>
     <h2>실습실에서 만난 세 가지 질문.</h2>
     <ul class="pai-gallery">
@@ -43,7 +42,7 @@ og_image: /assets/images/physical-ai/r1-portrait.webp
       {% endif %}
       {% endfor %}
     </ul>
-    <a class="edu-skip" href="/me/#me-talks-title">강의·강연 이력 보기 ↗</a>
+    <a class="edu-skip" href="/me/#me-talks-title">강의 보기 ↗</a>
   </section>
   <section id="arm-lab" class="arm-lab">
     <p class="eyebrow">P06_A　/　2관절 로봇 팔과 순기구학</p>
@@ -193,23 +192,14 @@ og_image: /assets/images/physical-ai/r1-portrait.webp
     <p class="pai-note">학습 원리를 설명하기 위한 가상 기록입니다. 슬라이더는 두 기록의 점수만 다시 계산하며, 실제 장비 제어나 모델 학습은 수행하지 않습니다.</p>
   </section>
   <section class="pai-real">
-    <img src="/assets/images/talks/ulsan-class.webp" alt="울산대학교 기계공학과 수강생과 함께 R1의 동작을 확인하는 수업 현장" loading="lazy">
+    <img src="/assets/images/talks/ulsan-class.webp" alt="울산대학교 휴머노이드 제어 실습을 재구성한 장면" loading="lazy">
     <div>
-      <p class="eyebrow">Sim-to-Real　/　울산대학교 수업 현장</p>
+      <p class="eyebrow">Sim-to-Real　/　울산대학교 수업 사례</p>
       <h2>가상에서 배운 동작을<br>실물에서 확인합니다.</h2>
       <p>Isaac Sim에서 관절의 움직임을 살펴보고 Isaac Lab에서 제어 정책을 학습합니다. 실물 검증 과정에서는 안전 지지대와 실습 공간을 점검한 뒤 Unitree R1의 자세를 관찰합니다. 가상 환경과 실제 장비의 움직임이 언제부터 달라지는지 기록합니다.</p>
     </div>
   </section>
-  <p class="pai-note">첫 화면과 교육 현장은 실제 촬영 사진입니다. 모방학습과 강화학습을 소개하는 두 개념 이미지는 AI로 제작했습니다.</p>
-  <section id="physical-courses" class="edu-catalog">
-    <p class="eyebrow">Programs</p>
-    <h2>교육 과정 비교</h2>
-    <p class="edu-intro">센서와 제어가 처음이라면 ROS 2부터, 모방학습과 강화학습을 함께 다루려면 5일 집중 과정부터 살펴보세요.</p>
-    <p class="edu-note">교육 시간과 구성은 운영 예시입니다. 과정을 펼치면 수업 순서, 결과물, 준비 환경과 문의 버튼이 표시됩니다.</p>
-    {% for program in programs %}
-      {% include education-course.html program=program %}
-    {% endfor %}
-  </section>
+  <p class="pai-note">첫 화면의 R1과 경상국립대학교·구미 실습실은 직접 촬영했습니다. 울산대학교 수업 장면은 참여자 보호를 위해 실제 현장을 참고해 재구성했습니다. 이미지 속 로봇은 실제 장비와 외형이 다를 수 있습니다.</p>
   <section class="edu-contact">
     <h2>어떤 장비로 시작할 수 있을까요?</h2>
     <p>수강 인원과 교육 목표, 보유한 PC와 장비를 알려주세요.<br>장비가 정해지지 않았다면 희망하는 실습과 일정만 적어도 됩니다.</p>

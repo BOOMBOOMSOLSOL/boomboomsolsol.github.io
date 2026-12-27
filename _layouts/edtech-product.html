@@ -18,7 +18,6 @@ layout: default
         <img src="{{ page.og_image }}" alt="{{ page.hero_alt }}" fetchpriority="high"
            {% if page.product == 'thinklab' %}width="1923" height="818"{% else %}width="1921" height="819"{% endif %}>
       </picture>
-      <figcaption>AI로 제작한 콘셉트 이미지</figcaption>
     </figure>
   </section>
   <p class="et-lead">{{ project.intro }}</p>
@@ -44,13 +43,12 @@ layout: default
       {% endif %}
       <div class="et-links">
         {% if project.url %}<a href="{{ project.url }}" target="_blank" rel="noopener noreferrer">{{ project.link }} ↗</a>
-        {% else %}<a href="/me/#me-talks-title">강의·강연 이력 보기 ↗</a>{% endif %}
+        {% else %}<a href="/me/#me-talks-title">강의 보기 ↗</a>{% endif %}
       </div>
     </div>
     <div class="et-example">
       <figure class="et-detail-photo">
         <img loading="lazy" decoding="async" src="/assets/images/edtech/{{ page.product }}-detail.webp" width="960" height="640" alt="{{ page.detail_alt }}">
-        <figcaption>AI 콘셉트 이미지</figcaption>
       </figure>
       <p>{{ project.example }}　/　{{ project.sample }}</p>
       <fieldset>

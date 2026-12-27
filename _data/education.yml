@@ -2,7 +2,7 @@
   name: AI
   heading: 탐구 과제부터 실무까지 AI 답변의 근거를 확인합니다.
   image: connected
-  alt: 참여형 강연에서 신경망으로 시각화한 참가자 반응을 소개하는 모습
+  alt: 강사가 신경망의 한 지점을 가리키며 설명하는 참여형 강연 재구성 장면
   caption: 질문과 공감으로 연결되는 참여형 강연
   courses:
     - title: 수행평가부터 발표까지, AI 활용의 기술
@@ -21,7 +21,7 @@
   name: EdTech
   heading: 짧은 질문 하나에서 수업을 설계합니다.
   image: study
-  alt: 가정에서 자녀의 과제를 어디까지 도울지 사례로 설명하는 강연
+  alt: 학부모가 노트북으로 식물 관찰 자료와 그래프를 비교하는 수업 재구성 장면
   caption: 학생과 함께 과제를 설계하는 방법
   courses:
     - title: 마이크로러닝 수업 설계
@@ -37,7 +37,7 @@
   name: Physical AI
   heading: 시뮬레이션에서 배운 동작을 실제 로봇으로 확인합니다.
   image: ulsan-class
-  alt: 울산대학교 수강생들이 강사와 함께 세 대의 Unitree R1을 제어하는 모습
+  alt: 울산대학교 수업을 참고해 재구성한 휴머노이드 세 대와 학생들의 제어 실습
   caption: 울산대학교 기계공학과 휴머노이드 제어 수업
   courses:
     - title: ROS 2와 로봇공학 기초
