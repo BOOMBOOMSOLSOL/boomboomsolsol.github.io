@@ -59,5 +59,26 @@ robots: noindex, follow
     <p class="mt-6 text-sm muted">참여자 보호를 위해 인물이 등장하는 수업 장면은 실제 현장을 참고해 재구성했습니다.</p>
   </section>
   {% endif %}
+  <section class="me-projects" aria-labelledby="me-projects-title">
+    <h2 id="me-projects-title">제작</h2>
+    {% for project in site.data.edtech_cases %}
+    {% assign detail = site.pages | where: "product", project.slug | first %}
+    <a class="me-project" href="{{ detail.url | relative_url }}">
+      <img src="/assets/images/edtech/{{ project.slug }}-small.webp" width="864" height="368" alt="{{ detail.hero_alt | escape }}" loading="lazy" decoding="async">
+      <div>
+        {% case project.slug %}
+        {% when 'custom' %}
+        <p class="me-meta">대구광역시 중구 진로진학지원센터</p>
+        <h3>AI 활용 교실</h3>
+        <p class="me-kind">4주 과정 맞춤형 학습 시스템</p>
+        {% else %}
+        <p class="me-meta">{% if project.slug == 'thinklab' %}프로젝트 기반 탐구 학습 시스템{% else %}{{ project.category | escape }}{% endif %}</p>
+        <h3>{{ project.name | escape }}</h3>
+        {% endcase %}
+        <span class="text-link">자세히 보기 <span aria-hidden="true">›</span></span>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
 </article>
 <script defer src="/assets/js/home.js"></script>

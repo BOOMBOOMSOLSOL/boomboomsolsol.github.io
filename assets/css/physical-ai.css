@@ -44,7 +44,7 @@
 .field-records li { display:flex; flex-direction:column; }
 .field-records .pai-gallery li { border:0; padding:0; }
 .field-records img { width:100%; aspect-ratio:1.45; object-fit:cover; border-radius:19px; height:auto; }
-.field-records small { margin:21px 0 10px; font-size:13px; }
+.field-records img + strong { margin-top:21px; }
 .field-records .pai-gallery strong { font-size:clamp(20px,1.85vw,25px); line-height:1.36; letter-spacing:-.045em; }
 .field-records li p { font-size:16px; line-height:1.7; }
 .pai.field-course .method-pair { padding-top:clamp(58px,7vw,96px); }
