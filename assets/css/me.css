@@ -109,8 +109,6 @@
 
 .me { padding-bottom: 72px; }
 .me-bio { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; color: #d3d4db; font-size: 17px; }
-.me-bio > p { text-wrap: balance; font-size: clamp(21px, 2vw, 28px); line-height: 1.4; font-weight: 700; color: white; }
-.me-skills { margin-top: clamp(22px, 3vw, 32px); }
 .me .me-skills h2 { color: #fff; font-size: clamp(20px, 1.7vw, 23px); font-weight: 800; line-height: 1.25; letter-spacing: -.02em; }
 .me-skills p { margin-top: 5px; line-height: 1.55; text-wrap: pretty; }
 .me-skills section + section { border-top: 1px solid rgb(255 255 255 / 24%); margin-top: 15px; padding-top: 15px; }
